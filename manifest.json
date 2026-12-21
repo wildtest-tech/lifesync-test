@@ -1,0 +1,20 @@
+{
+  "name": "LifeSync",
+  "short_name": "LifeSync",
+  "description": "All in one for your life - Track savings, habits, calendar, and wellness",
+  "start_url": "/lifesync-test.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141218",
+  "theme_color": "#cfbcff",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgGaWQ9Imh0dHA6Ly93d3cudzMub3JnLzIwMdeIj4KICA8CMitaWdqdXN0IiBjbGFzcz0ibm9uZSIgZmlsbD0idXNlcnMiPgogICAgPGNpcmNsZSBjeD0iMTIiY3k9IjEyIjcyPSIxMiI1MCA-NjQiIGZpbGw9IiNmZmZmZmYiPktydWnDvNSBWlnYWlnaHQ8L2NpcmNsZT4KICAgIDxubm9by1wYXRoIThkPSJtYXgpIGhMjaz0iMjAgMCIgcz0iMTIgdi0xMiIvPgogICAgPHBhdGggZD0iTTI1IDYxYy0xIDIgLTYgMy0zIDRaTTY5IDM5Yy0xIDIgLTYgMy0zIDlzMi0yIDN6IiBmaWxsPSJub25lIiB8LzolbSAtLWktMiIgLz4KICA8Lz4K",
+      "sizes": "192x192"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDMwIDMwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC3hyZGdlPgogICAgICAgPHaWdqcXVlIGlkPSJhdHRyYWN0aW9uIiBjbGFzcz0ibm9uZSIgZmlsbD0iI2ZmZmZmZiIgd2lkdGg9IjMxMCIgdmlld0JveD0iNCA1IDQgNCIgcnjotmlwPSJmb250LXNwYWNlIiB8Lz4KICAgICAgICA8dGV4dCB4PSI0OCIgeT0iNDUiIHJ5PSI1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGRvbWlnYWN0PSIwIgogICAgICAgICAgICBmb250LXNpemU9IjEiOgogICAgICAgICAgICAgc3R5bGUgIHN0eWxlLWZpbGw9InJlbGVhc2Ugc3R5bGUgI2ZmZmZmZiIgCiAgICAgICAgICAgIG92ZXJmb250LWtleSIgLz4KICAgICAgICAgICAgc3R5bGUgI2ZmZmZmZiA-HMy48L3N0eXBlPgogICAgICAgIDwvd2lkdGgPgogICAgICA8L2cPgogICAgICAgIGxAIGNpcmNsZS5vcmcg6a-OuSDyhqWGCZs blbiB0aW1lLi4uIHN0cmVhbSB7CiAgICAgICAgICAgIGh0bWwgODogOCIgL2ZpbHA6IDgKICAgICAgICAgICAgaW5uZXJfbWludXRlOgogICAgICAgICAgICAgIGh0dHAtODogODAiIC8m0JzZg6DSoGxwATEAAMfytwA+tAEi9wT1CQk3DQUAAADUlEQVQY02NgGAWjYBSMgh0ixG8Ag4aS3sJARkQ6bJm0K0dASMIwuD1IAwOK7Jy0Cxk4BuQ4DBkLpe6RQASD1Pxgm8A4okT0IEkwkAYcDQ30 AJARURaAK4joK0UA6DgACp0 AhAU64x wgVpAyAMeY1 vJfzM6xnQ7B2JfTkNghl0N4D3AhQArQ QJz 440 A3 6zO6wDw 6AJs2rG7LURjFsBWk2yI3QFS 0ZBJLYA W4g MVpQ LQp Y iR6TcwyZTh Zqn6oAR k 5R6x k z cJhA ws6sGVb dHZ j0FJ l7weBJ D uaJoyn B cKJ Cz uuu yC aO mRz6S y yW c4e3FUP kpxrWkrf F6USyccKiSZFSMWHNuQU Fu06XF gWZE6h g3fGb vBN KBRLAUB2I 0dt lDgMg0Jg0alfaZ5hKbb 40O1V g6e 5FGciP P U FjUk7X xX Z xM D9 tjlzQZ6Q8L4 fGJgZr9 4avgy xK4 9l9 e3tUK e MNDAidRz41BlIoae6QaajfMw9V rP1RhZU vL04E H rSj x8JxM3DjJkfTXp uH lPf70UgHxTkqHG380ZPH Q95x5DEb1HOgxa Yvy9yV x hxhM k A I4R w v4HS5 fmVsx VRS VK263 tGgSq w 1j M6tCaj C A zRu rZ utn2 qRaI5gIaM 0QAQNU H5H ZK ZOG3Jxs 9J ux FnR tN QePEO9R ybgbns3Z9R uKSPWweV9n5y59rF lBulY9 Ic jtlfzs 4W Z t N8bD jz M wqa4n94b nK2JdWVyp MQO40Ni8wOiDmTbt Y6b QjRje4h6 2 jwKJD jFtmxNUf6 pb nLs v S pX FpOOJcB0i NUVw HPJ87 V D5WoW7VT10 0GmxNZxnn t Aq cqQ wn3Rt 9sf j2jqmn5ob uLMkn7 o Bsc2j nSjKzKK0 Kc9xQJm PmNB8bkPNC1sTavt86vMbi 6nCNJ8rEcu 46g R9n JpW3 vP6kPGL1OlT gBGU9 u c B i0bdK J qx 5JgxM6knX m g M Otnb HgsRiv O3p oIr VBXY78 D Y4iFfh dvxj7k0jnlM4R 0B XBx T88PAAAAZtQ gJJvcw AB3WOg g fmZ0A5w JTgE gJx3kHdoKVp mBD hvw CzGaNYx mRzu 10cKpg862 HWQLr ZU2JnBSwrU PE 4NIMaXI QkQfOGXU5 SpV 8pLAe v35yMJvykh074r4f2aEFb1ThTY7G5 F Opm 2pAuFmx7OcFPe60OscoJb34 B E0RRaZL1uG9Xmn8D7I OiXm NQ f4T8D1W p0Pg 2gz BNB k9 Q wJh693zQ c 0h Z oV9Wl45 pTEXHPR0 WMePbg3oxb7 YXthGwC xnjXT wmb s WVinG Pt1 h32nj IW2 kI t0rUHuDcrtCs d9UgCaF iCi8eRRq2Vx 9q3p R UZqaONg8rCQpLK5eEFd4c2B FX3JM672pQiZR5V fADl6UO qRkIr IJxh m82C6jj O76Ov MV58R2qyybhnu Mz F8Bh72L9 R t8JG5Xt8R u cQAAAB9tUk Стандарт https://rwind.app/install",
+      "sizes": "512x512"
+    }
+  ]
+}

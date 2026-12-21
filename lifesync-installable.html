@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#141218">
+    <title>LifeSync - All in one for your life</title>
+    
+    <!-- PWA Installability -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#141218">
+    <meta name="msapplication-TileColor" content="#cfbcff">
+    <meta name="theme-color" content="#141218">
+    
+    <style>
+        :root {
+            --primary: #cfbcff;
+            --primary-dark: #a686d4;
+            --secondary: #cbc2db;
+            --accent: #efb8c8;
+            --success: #86c95d;
+            --surface: #141218;
+            --on-surface: #e6e0e9;
+            --surface-variant: #211f26;
+            --outline: #938f99;
+        }
+
+        * { box-sizing: border-box; }
+        html { color-scheme: dark; }
+        body {
+            margin: 0; font-family: 'Roboto', system-ui, sans-serif;
+            background: var(--surface); color: var(--on-surface);
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar { position: fixed; top: 0; left: 0; right: 0; height: 56px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 16px; background: rgba(20,18,24,0.8); backdrop-filter: blur(12px);
+            z-index: 100; border-bottom: 1px solid var(--outline); }
+        .app-title { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 600; }
+        .app-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#cfbcff,#a686d4);
+            display: flex; align-items: center; justify-content: center; color:#381e72; font-weight:700; font-size:14px; }
+        .top-bar-right { display: flex; align-items: center; gap: 16px; }
+
+        /* Today Hub */
+        .today-hub { margin-top: 64px; padding: 0 16px; }
+        .greeting-card { background: var(--surface-variant); border-radius: 16px; padding: 24px; margin-bottom: 24px; border: 1px solid var(--outline); text-align: center; }
+        .greeting-text { font-size: 28px; font-weight: 500; margin: 0; }
+        .greeting-sub { color: var(--on-surface-variant); font-size: 14px; margin-top: 4px; }
+
+        .bento-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 16px; }
+        .bento-card { background: var(--surface-variant); border-radius: 16px; padding: 20px; border: 1px solid var(--outline); transition: transform 0.2s, box-shadow 0.2s; }
+        .bento-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .card-title { font-size: 14px; font-weight: 600; color: var(--on-surface); }
+        .card-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+        .savings-icon { background: var(--primary); color: var(--primary-dark); }
+        .habits-icon { background: #86c95d; color: #1a5c2e; }
+        .notes-icon { background: #efb8c8; color: #492532; }
+        .weight-icon { background: #e6e0e9; color: #322f35; }
+
+        /* Progress Ring */
+        .progress-ring { width: 120px; height: 120px; margin: 0 auto; }
+        .progress-ring svg { transform: rotate(-90deg); }
+        .progress-ring .track { stroke: var(--surface-container); stroke-width: 10; fill: none; }
+        .progress-ring .progress { stroke: var(--primary); stroke-width: 10; fill: none; stroke-linecap: round; transition: stroke-dashoffset 1.5s ease-out; }
+        .progress-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 24px; font-weight: 700; }
+        .progress-label { text-align: center; margin-top: 12px; color: var(--on-surface-variant); font-size: 12px; }
+
+        /* Quick Add */
+        .quick-add { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+        .quick-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: var(--primary-dark); border: none; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s, background 0.2s; }
+        .quick-btn:hover { transform: scale(1.1); background: var(--primary-dark); }
+
+        /* Calendar */
+        .calendar-section { background: rgba(20,18,24,0.8); border-radius: 20px; padding: 24px; border: 1px solid var(--outline); margin-bottom: 20px; }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .calendar-month { font-size: 20px; font-weight: 600; }
+        .calendar-nav { display: flex; gap: 8px; }
+        .calendar-nav-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--surface-variant); border: 1px solid var(--outline); color: var(--on-surface); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+        .calendar-nav-btn:hover { background: var(--primary); color: var(--primary-dark); }
+
+        /* Heatmap */
+        .heatmap { display: grid; grid-template-columns: 7 repeat(13,30px); gap: 2px; margin-top: 16px; }
+        .heatmap-day { width: 30px; height: 30px; border-radius: 4px; background: var(--surface-container); font-size: 10px; color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; }
+        .heatmap-day.active { background: var(--primary); color: var(--primary-dark); }
+
+        /* Savings Goals */
+        .savings-section { background: rgba(20,18,24,0.8); border-radius: 20px; padding: 24px; border: 1px solid var(--outline); }
+        .savings-goals { display: grid; gap: 16px; }
+        .savings-goal { background: var(--surface-variant); border-radius: 12px; padding: 16px; border: 1px solid var(--outline); }
+        .goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .goal-name { font-size: 14px; font-weight: 500; }
+        .goal-percent { font-size: 12px; color: var(--on-surface-variant); }
+        .goal-progress-bar { width: 100%; height: 6px; background: var(--surface-container); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+        .goal-progress-fill { height: 100%; background: var(--primary); width: 32%; transition: width 1.5s ease-out; }
+
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: rgba(20,18,24,0.95); border-top: 1px solid var(--outline); display: flex; justify-content: space-around; align-items: center; padding: 0 16px; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--on-surface-variant); font-size: 11px; font-weight: 500; cursor: pointer; transition: color 0.2s; }
+        .nav-item.active { color: var(--primary); }
+        .nav-icon { width: 24px; height: 24px; }
+
+        /* Install Button */
+        .install-btn {
+            position: fixed;
+            top: 64px;
+            right: 16px;
+            background: var(--primary);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            z-index: 1000;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .install-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .install-btn:focus-visible {
+            outline: 3px solid var(--on-surface);
+            outline-offset: 2px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeInUp 0.5s ease-out forwards; }
+        @media (max-width: 480px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .bottom-nav { flex-direction: column; height: auto; padding: 16px; }
+            .nav-item { width: 100%; justify-content: center; }
+            .install-btn { top: auto; bottom: 70px; right: auto; left: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="app-title">
+            <div class="app-icon">LS</div>
+            <span>LifeSync</span>
+        </div>
+        <div class="top-bar-right">
+            <button class="profile-btn">Profile</button>
+        </div>
+    </div>
+
+    <!-- Install Prompt -->
+    <button class="install-btn" id="installBtn" style="display: none;">
+        Install LifeSync
+    </button>
+
+    <main class="main-content">
+        <!-- Today Hub -->
+        <section class="today-hub animate-in" style="animation-delay: 0ms;">
+            <div class="greeting-card">
+                <p class="greeting-text">Good evening</p>
+                <p class="greeting-sub">Dec 21, 2026 • Saturday</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-card">
+                    <div class="card-header">
+                        <span class="card-title">Daily Savings</span>
+                        <div class="card-icon savings-icon">$</div>
+                    </div>
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="track" cx="50" cy="50" r="40"/>
+                            <circle class="progress" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="170"/>
+                        </svg>
+                        <div class="progress-value">$47</div>
+                        <div class="progress-label">of $100 goal</div>
+                    </div>
+                    <div class="quick-add">
+                        <button class="quick-btn">+$5</button>
+                        <button class="quick-btn">+$10</button>
+                    </div>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-header">
+                        <span class="card-title">Habits</span>
+                        <div class="card-icon habits-icon">✓</div>
+                    </div>
+                    <div style="text-align: center; color: var(--on-surface-variant); font-size: 14px;">3/5 completed today</div>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-header">
+                        <span class="card-title">Notes</span>
+                        <div class="card-icon notes-icon">📝</div>
+                    </div>
+                    <div style="text-align: center; color: var(--on-surface-variant); font-size: 14px;">2 notes saved</div>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-header">
+                        <span class="card-title">Weight</span>
+                        <div class="card-icon weight-icon">⚖</div>
+                    </div>
+                    <div style="text-align: center; color: var(--on-surface-variant); font-size: 14px;">68.5 kg</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section class="calendar-section animate-in" style="animation-delay: 100ms;">
+            <div class="calendar-header">
+                <span class="calendar-month">December 2026</span>
+                <div class="calendar-nav">
+                    <button class="calendar-nav-btn">◀</button>
+                    <button class="calendar-nav-btn">▶</button>
+                </div>
+            </div>
+
+            <div class="heatmap">
+                <div style="grid-column: span 1; font-weight: 600; color: var(--on-surface); font-size: 10px;">Sun</div>
+                <div style="grid-column: span 1; font-weight: 600; color: var(--on-surface); font-size: 10px;">Mon</div>
+                <div style="grid-column: span 1; font-weight: 600; color: var(--on-surface); font-size: 10px;">Tue</div>
+                <div style="grid-column: span 1; font-weight: 600; color: var(--on-surface); font-size: 10px;">Wed</div>
+                <div style="grid-column: span 1; font-weight: 600; color: var(--on-surface); font-size: 10px;">Thu</div>
+                <div style="grid-column: span 1; font-weight: 600; color: var(--on-surface); font-size: 10px;">Fri</div>
+                <div style="grid-column: span 1; font-weight: 600; color: var(--on-surface); font-size: 10px;">Sat</div>
+                <div class="heatmap-day"></div><div class="heatmap-day"></div><div class="heatmap-day"></div>
+                <div class="heatmap-day"></div><div class="heatmap-day"></div><div class="heatmap-day"></div>
+                <div class="heatmap-day"></div><div class="heatmap-day"></div><div class="heatmap-day"></div>
+                <div class="heatmap-day"></div><div class="heatmap-day"></div><div class="heatmap-day"></div>
+            </div>
+        </section>
+
+        <!-- Savings Goals -->
+        <section class="savings-section animate-in" style="animation-delay: 200ms;">
+            <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 16px; color: var(--on-surface);">Savings Goals</h2>
+            <div class="savings-goals">
+                <div class="savings-goal">
+                    <div class="goal-header">
+                        <span class="goal-name">Emergency Fund</span>
+                        <span class="goal-percent">47% </span>
+                    </div>
+                    <div class="goal-progress-bar"><div class="goal-progress-fill" style="width: 47%"></div></div>
+                </div>
+                <div class="savings-goal">
+                    <div class="goal-header">
+                        <span class="goal-name">Summer Trip</span>
+                        <span class="goal-percent">23% </span>
+                    </div>
+                    <div class="goal-progress-bar"><div class="goal-progress-fill" style="width: 23%"></div></div>
+                </div>
+                <div class="savings-goal">
+                    <div class="goal-header">
+                        <span class="goal-name">New Phone</span>
+                        <span class="goal-percent">8% </span>
+                    </div>
+                    <div class="goal-progress-bar"><div class="goal-progress-fill" style="width: 8%"></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="bottom-nav">
+        <div class="nav-item active" onclick="navClick('today')"><div class="nav-icon">🏠</div><span>Today</span></div>
+        <div class="nav-item" onclick="navClick('calendar')"><div class="nav-icon">📅</div><span>Calendar</span></div>
+        <div class="nav-item" onclick="navClick('savings')"><div class="nav-icon">💰</div><span>Savings</span></div>
+        <div class="nav-item" onclick="navClick('wellness')"><div class="nav-icon">🧘</div><span>Wellness</span></div>
+        <div class="nav-item" onclick="navClick('notes')"><div class="nav-icon">📝</div><span>Notes</span></div>
+    </footer>
+
+    <script>
+        // Check for install prompt
+        let deferredPrompt = null;
+        const installBtn = document.getElementById('installBtn');
+
+        // Listen for the beforeinstallprompt event
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // Prevent Chrome 67 and earlier from automatically showing the prompt
+            e.preventDefault();
+            // Store the event so we can use it later
+            deferredPrompt = e;
+            // Show the install button
+            installBtn.style.display = 'block';
+        });
+
+        // Install button click
+        installBtn.addEventListener('click', (e) => {
+            // Hide the install button
+            installBtn.style.display = 'none';
+            // Show the Chrome install prompt
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                // Wait for the user to respond to the prompt
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    } else {
+                        console.log('User dismissed the install prompt');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        });
+
+        // Hide install banner if app is already installed
+        window.matchMedia('(display-mode: standalone)').addEventListener('change', (e) => {
+            if (e.matches) {
+                installBtn.style.display = 'none';
+            }
+        });
+
+        function navClick(section) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            console.log('Navigated to: ' + section);
+        }
+
+        // Initialize: highlight today
+        document.addEventListener('DOMContentLoaded', () => {
+            const todayBtn = document.querySelector('.nav-item:first-child');
+            if (todayBtn) todayBtn.classList.add('active');
+        });
+    </script>
+
+</body>
+</html>
